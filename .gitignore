@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+client/dist/
+.local.json*
+.uploads/
+work/
+attachments/
+generated_images/
+shared/
+scratch/
+library-files/
