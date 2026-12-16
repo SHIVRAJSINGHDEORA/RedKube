@@ -25,6 +25,8 @@ test('Local API and persistence', async t=>{
  if(res.headers.has('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0]
  return data
  }
+ const settings=await request('settings')
+ assert.deepEqual([settings.phone,settings.secondPhone,settings.thirdPhone],['+91 87699 06604','+91 99299 11668','+91 83064 09044'])
  await request('admin/products','POST',{},401)
  await request('admin/auth/login','POST',{username:'tester',password:'wrong'},401)
  await request('admin/auth/login','POST',{username:'tester',password:env.ADMIN_PASSWORD})

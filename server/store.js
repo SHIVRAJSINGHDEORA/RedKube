@@ -27,6 +27,12 @@ if(env.MONGODB_URI){
  db[key]=(await model.find({},{_id:0,__v:0}).lean()).map(row=>JSON.parse(JSON.stringify(row,(k,v)=>k==='_id'?undefined:v)))
  }
 }else Object.assign(db,fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):structuredClone(initial))
+// Upgrade the original poster contact once while preserving owner edits.
+const site=db.settings[0]
+if(site && site.secondPhone===undefined && site.thirdPhone===undefined){
+ const {phone,secondPhone,thirdPhone}=seed.settings[0]
+ await save('settings',{...site,phone:site.phone==='+91 6352 735 735'?phone:site.phone,secondPhone,thirdPhone})
+}
 export {db}
 export async function save(key,row,remove=false){
  const rows=db[key],i=rows.findIndex(r=>r.id===row.id)

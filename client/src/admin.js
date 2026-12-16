@@ -83,7 +83,7 @@ function field(k,v){
 }
 function edit(row){
  const example=template[type],old=row||Object.fromEntries(Object.entries(example).map(([k,v])=>[k,money.includes(k)?null:Array.isArray(v)?[]:typeof v==='boolean'?false:typeof v==='number'?v:k==='pricingMode'?v:'']))
- const keys=Object.keys(example).filter(k=>k!=='id'&&(type==='homepage'?(['introduction','aboutImage','aboutTitle'].includes(k)===(page==='about')):type==='settings'?(['phone','whatsapp','email','address','hours','maps','embed','instagram','instagramLocation'].includes(k)===(page==='contact')):true))
+ const keys=Object.keys(example).filter(k=>k!=='id'&&(type==='homepage'?(['introduction','aboutImage','aboutTitle'].includes(k)===(page==='about')):type==='settings'?(['phone','secondPhone','thirdPhone','whatsapp','email','address','hours','maps','embed','instagram','instagramLocation'].includes(k)===(page==='contact')):true))
  $('#editor').innerHTML=`<datalist id="assets">${data.media.map(m=>'<option value="'+e(m.url)+'">').join('')}</datalist><form id="form">${keys.map(k=>field(k,old[k])).join('')}<div class="actions"><button class="btn">Save changes</button><button type="button" id="cancel">Cancel</button></div></form>`
  const form=$('#form')
  function labels(){form.querySelectorAll('.field').forEach(f=>{const input=f.querySelector('input,select,textarea');if(input){input.id='field-'+f.dataset.key;f.firstChild.htmlFor=input.id}})}
